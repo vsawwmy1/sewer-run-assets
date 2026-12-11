@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>if(location.hostname!=="appassets.local"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1"){window.SR_ASSETS="https://cdn.jsdelivr.net/gh/vsawwmy1/sewer-run-assets@v11/models/"}</script>
+<script>if(location.hostname!=="appassets.local"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1"){window.SR_ASSETS="https://cdn.jsdelivr.net/gh/vsawwmy1/sewer-run-assets@v12/models/"}</script>
 <!-- Skate Rivals © 2026 Vicken Sawmynaden. All rights reserved. -->
 <meta name="author" content="Vicken Sawmynaden">
 <meta name="copyright" content="© 2026 Vicken Sawmynaden">
@@ -438,8 +438,8 @@ body.hasNav .scr:not(#menu){padding-bottom:calc(86px + env(safe-area-inset-botto
 <body class="noEnd">
 <canvas id="c"></canvas><div id="vig"></div>
 <div id="sl"></div><div id="fx"></div><div id="hit"></div>
-<div id="intro"><div class="ib2"><img id="iLogo" alt="Skate Rivals"><div class="ifb">SKATE<br><span>RIVALS</span></div></div><div class="icr"><small>CREATED BY</small><b>VICKEN SAWMYNADEN</b></div><i class="ibar"><b></b></i></div>
-<script>(function(){var I=document.getElementById("intro"),L=document.getElementById("iLogo"),t0=Date.now(),done=0;L.onerror=function(){I.classList.add("nol")};L.src=(window.SR_ASSETS||"models/")+"logo.webp";function end(){if(done)return;done=1;I.classList.add("out");setTimeout(function(){I.style.display="none"},560)}window.SR_INTRO_END=end;setTimeout(end,3400);I.addEventListener("pointerdown",function(e){e.preventDefault();if(Date.now()-t0>600)end()})})();</script>
+<div id="intro"><div class="ib2"><img id="iLogo" alt="Skate Rivals"><div class="ifb">SKATE<br><span>RIVALS</span></div></div><div class="icr"><small>CREATED BY</small><b>VICKEN SAWMYNADEN</b></div><div class="itag">DOWNHILL SKATE RACING</div><i class="ibar"><b></b></i></div>
+<script>(function(){var I=document.getElementById("intro"),L=document.getElementById("iLogo"),t0=Date.now(),done=0;L.onerror=function(){I.classList.add("nol")};L.src=(window.SR_ASSETS||"models/")+"logo.webp";function end(){if(done)return;done=1;I.classList.add("out");setTimeout(function(){I.style.display="none"},560)}window.SR_INTRO_END=end;setTimeout(end,4600);I.addEventListener("pointerdown",function(e){e.preventDefault();if(Date.now()-t0>600)end()})})();</script>
 <div class="ui" id="hud" style="display:none">
   <div id="pos" class="sh">4th<small>/4</small></div>
   <div id="tm" class="sh">0:00.00</div>
@@ -574,13 +574,13 @@ const LEVELS=[
  {name:'MOUNTAIN DROP',sub:'Open road and half-pipes',seed:11,gap:[26,26],dbl:.15,scen:'trees',
   skyT:[.2,.5,.95],skyH:[.78,.9,1],fogIn:[.05,.09,.08],sun:[1,.95,.85],amb:[.46,.5,.56],pipe:[.34,.46,.4],water:[.2,.65,.5],grass:[.3,.62,.25],
   segs:[[0,160,0,10],[0,220,50,14],[1,200,-40,12],[0,180,-45,16],[1,160,30,10],[2,220,40,11],[0,200,-30,18],[1,180,45,12],[0,140,0,6],[0,90,0,1]]},
- {name:'STORM DRAIN',sub:'Concrete channels at sunset',seed:23,gap:[22,24],dbl:.3,scen:'city',
+ {name:'STORM DRAIN',sub:'Concrete channels at sunset',seed:23,gap:[22,24],dbl:.3,scen:'city',wx:'rain',
   skyT:[.22,.18,.45],skyH:[1,.55,.3],fogIn:[.08,.05,.05],sun:[1,.72,.5],amb:[.46,.38,.42],pipe:[.44,.37,.32],water:[.75,.45,.2],grass:[.34,.32,.3],
   segs:[[0,120,0,9],[1,220,-50,12],[2,260,60,11],[1,160,-30,16],[2,300,-70,10],[0,160,40,20],[1,200,50,12],[2,280,-45,13],[1,140,20,10],[0,150,0,6],[0,90,0,1]]},
  {name:'DEEP SEWER',sub:'Long, dark and fast',seed:37,gap:[19,22],dbl:.45,scen:'city',
   skyT:[.02,.03,.1],skyH:[.1,.16,.32],fogIn:[.02,.08,.05],sun:[.5,.6,.9],amb:[.3,.35,.46],pipe:[.2,.4,.3],water:[.3,.95,.4],grass:[.1,.16,.14],
   segs:[[0,100,0,10],[2,300,60,12],[2,260,-80,10],[1,140,30,18],[2,340,70,12],[2,240,-50,15],[1,160,-40,12],[2,320,60,11],[2,260,-70,13],[1,140,20,14],[0,180,0,7],[0,90,0,1]]},
- {name:'NEON CANAL',sub:'Night city, tight turns',seed:51,gap:[20,22],dbl:.35,scen:'city',sky:2,
+ {name:'NEON CANAL',sub:'Night city, tight turns',seed:51,gap:[20,22],dbl:.35,scen:'city',sky:2,wx:'rain',
   skyT:[.03,.02,.12],skyH:[.35,.12,.4],fogIn:[.06,.03,.09],sun:[.8,.5,1],amb:[.36,.3,.48],pipe:[.3,.25,.45],water:[.9,.3,.8],grass:[.14,.12,.2],
   segs:[[0,110,0,10],[1,200,60,13],[1,180,-70,12],[2,240,50,11],[0,160,-40,19],[1,220,-60,13],[2,260,70,12],[1,180,40,15],[0,150,0,7],[0,90,0,1]]},
  {name:'GLACIER GORGE',sub:'Steep, bright and very fast',seed:67,gap:[24,24],dbl:.25,scen:'trees',sky:0,
@@ -1754,5 +1754,31 @@ try{glInit();G.lvi=clamp(SAVE.lv|0,0,LEVELS.length-1);G.T=new Track(LEVELS[G.lvi
  if(!SAVE.tut&&!Object.keys(SAVE.best||{}).length){an('first_open');setTimeout(function(){try{if(!SAVE.tut&&!Object.keys(SAVE.best||{}).length&&G.state==='menu')startTutorial()}catch(e){}},350);}{const m=$('mLogo');m.onerror=()=>$('menu').classList.add('nol');m.src=ASSETS+'logo.webp'}}
 catch(e){document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#06100d;font-family:system-ui;padding:20px;text-align:center">This device could not start WebGL, which Skate Rivals needs.<br>'+String(e.message||e).slice(0,200)+'</div>')}
 </script>
-<style>/*RESPFIX*//*NAVCLR*/#menu.show{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}/*REALLOGO2*/#sensB:before{content:"\01F3AF"}@media (orientation:portrait){#menu.show>*{min-width:0}}@media (orientation:portrait) and (max-height:760px){#menu.show{grid-template-columns:minmax(0,clamp(68px,22vw,112px)) minmax(0,1fr) minmax(0,clamp(68px,22vw,112px))!important}#menu.show>*{min-width:0!important}}</style><script>(function(){var m=document.getElementById("mLogo");if(!m)return;var h=m.parentNode&&m.parentNode.querySelector("h1");function show(){m.style.setProperty("display","block","important");if(h)h.style.setProperty("display","none","important")}function hide(){m.style.setProperty("display","none","important");if(h)h.style.setProperty("display","block","important")}m.onload=show;m.onerror=hide;m.src=(window.SR_ASSETS||"models/")+"logo.webp";if(m.complete&&m.naturalWidth>0)show()})();</script></body>
+<style>/*RESPFIX*//*NAVCLR*/#menu.show{padding-bottom:calc(76px + env(safe-area-inset-bottom))!important}/*REALLOGO2*/#sensB:before{content:"\01F3AF"}@media (orientation:portrait){#menu.show>*{min-width:0}}@media (orientation:portrait) and (max-height:760px){#menu.show{grid-template-columns:minmax(0,clamp(68px,22vw,112px)) minmax(0,1fr) minmax(0,clamp(68px,22vw,112px))!important}#menu.show>*{min-width:0!important}}</style><script>(function(){var m=document.getElementById("mLogo");if(!m)return;var h=m.parentNode&&m.parentNode.querySelector("h1");function show(){m.style.setProperty("display","block","important");if(h)h.style.setProperty("display","none","important")}function hide(){m.style.setProperty("display","none","important");if(h)h.style.setProperty("display","block","important")}m.onload=show;m.onerror=hide;m.src=(window.SR_ASSETS||"models/")+"logo.webp";if(m.complete&&m.naturalWidth>0)show()})();</script><style>/*WXX*/
+#intro .itag{margin-top:-12px;text-align:center;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:clamp(10px,2.7vw,13px);font-weight:800;letter-spacing:.34em;color:#ff6a4d;opacity:0;animation:itagin .7s 1.5s ease-out forwards}
+@keyframes itagin{from{opacity:0;transform:translateY(9px)}to{opacity:.92;transform:none}}
+#intro .ihint{position:absolute;bottom:7%;left:0;right:0;text-align:center;font-family:system-ui,-apple-system,sans-serif;font-size:11px;font-weight:600;letter-spacing:.3em;color:#fff;opacity:0;animation:ihintin 1.4s 2.1s ease-in-out infinite}
+@keyframes ihintin{0%{opacity:.14}50%{opacity:.6}100%{opacity:.14}}
+#intro.out .ihint{animation:none;opacity:0}
+</style>
+<script>/*WXX-INTRO*/(function(){try{var I=document.getElementById('intro');if(I&&!I.querySelector('.ihint')){var h=document.createElement('div');h.className='ihint';h.textContent='TAP TO START';I.appendChild(h);}}catch(_){}})();</script>
+<script>/*WXX-RAIN*/(function(){try{
+var cv=document.createElement('canvas');cv.id='wxrain';cv.setAttribute('aria-hidden','true');
+cv.style.cssText='position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;display:none';
+(document.body||document.documentElement).appendChild(cv);
+var ctx=cv.getContext('2d'),W=0,H=0,drops=[],on=false;
+function mk(){return {x:Math.random()*(W+160)-80,y:Math.random()*H,l:12+Math.random()*18,s:8+Math.random()*10};}
+function resize(){W=cv.width=Math.max(1,innerWidth|0);H=cv.height=Math.max(1,innerHeight|0);var n=Math.min(160,Math.round(W*H/8200));if(drops.length<n){for(var i=drops.length;i<n;i++)drops.push(mk());}else drops.length=n;}
+addEventListener('resize',resize);
+function curLv(){var S=window.SR;if(!S||!S.G)return null;var g=S.G;if(g.lvi!=null&&g.lvi>=0&&S.LEVELS&&S.LEVELS[g.lvi])return S.LEVELS[g.lvi];return g.lvo||null;}
+function loop(){try{var S=window.SR,g=S&&S.G,L=curLv();
+var act=!!(g&&L&&L.wx==='rain'&&(g.state==='race'||g.state==='count'||g.state==='fin'));
+if(act){if(!on){on=true;cv.style.display='block';if(!W)resize();}
+ctx.clearRect(0,0,W,H);ctx.strokeStyle='rgba(202,221,246,.33)';ctx.lineWidth=1.25;ctx.beginPath();var wx=1.9;
+for(var i=0;i<drops.length;i++){var d=drops[i];d.y+=d.s;d.x+=wx;if(d.y>H){d.y=-d.l;d.x=Math.random()*(W+160)-80;}ctx.moveTo(d.x,d.y);ctx.lineTo(d.x-wx*(d.l/d.s),d.y-d.l);}
+ctx.stroke();}else if(on){on=false;cv.style.display='none';ctx.clearRect(0,0,W,H);}
+}catch(_){}requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+}catch(e){}})();</script>
+</body>
 </html>
