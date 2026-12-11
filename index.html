@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>if(location.hostname!=="appassets.local"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1"){window.SR_ASSETS="https://cdn.jsdelivr.net/gh/vsawwmy1/sewer-run-assets@v13/models/"}</script>
+<script>if(location.hostname!=="appassets.local"&&location.hostname!=="localhost"&&location.hostname!=="127.0.0.1"){window.SR_ASSETS="https://cdn.jsdelivr.net/gh/vsawwmy1/sewer-run-assets@v14/models/"}</script>
 <!-- Skate Rivals © 2026 Vicken Sawmynaden. All rights reserved. -->
 <meta name="author" content="Vicken Sawmynaden">
 <meta name="copyright" content="© 2026 Vicken Sawmynaden">
@@ -1193,7 +1193,7 @@ function render(rdt){
  if(G.state==='menu'&&G.T.sig!==modelSig()&&(G.frames&63)===0){const l=G.T.lv;G.T.dispose();G.T=new Track(l);curMesh=null}
  const T=G.T,P=G.sk[G.me];let lv=T.lv,cs,cx,ph,ts,tx,spd,bo;G.lviShown=LEVELS.indexOf(lv);
  if(G.state==='menu'||!P){cs=20+(performance.now()/1000*22)%(T.fin-140);cx=Math.sin(cs*.02)*3;ph=0;ts=cs+16;tx=cx*.6;spd=22;bo=false}
- else{G.camX+=(P.x*.86-G.camX)*Math.min(1,rdt*6);cs=Math.max(0,P.s-6.4);cx=G.camX;ph=P.h;ts=P.s+10;tx=P.x*.7;spd=P.v;bo=P.boosting;if(window.SR_CAM){const q=SR_CAM;cs=Math.max(0,P.s-q.back);cx=P.x+q.side;ts=P.s+(q.ahead||0);tx=P.x;G.camH=q.up;G.tgtH=q.th||1}else{const pt=cv.height>cv.width*1.15;G.camH=pt?2.55:2.45;G.tgtH=pt?.8:1.25;if(pt){cs=Math.max(0,P.s-4.7);ts=P.s+9}}}
+ else{G.camX+=(P.x*.86-G.camX)*Math.min(1,rdt*6);cs=Math.max(0,P.s-5.8);cx=G.camX;ph=P.h;ts=P.s+8.6;tx=P.x*.7;spd=P.v;bo=P.boosting;if(window.SR_CAM){const q=SR_CAM;cs=Math.max(0,P.s-q.back);cx=P.x+q.side;ts=P.s+(q.ahead||0);tx=P.x;G.camH=q.up;G.tgtH=q.th||1}else{const pt=cv.height>cv.width*1.15;G.camH=pt?2.55:2.45;G.tgtH=pt?.8:1.25;if(pt){cs=Math.max(0,P.s-4.7);ts=P.s+9}}}
  if(G.state==='fin'&&G.mode!=='tut'){const u=clamp((G.finT||0)/1.5,0,1),e=u*(2-u);cs=Math.max(0,cs-e*3.2);G.camH=(G.camH||2.45)+e*1.3;ts=P.s+5;cx=cx+Math.sin((G.finT||0)*.7)*e*.9;spd=0;bo=false;}
  G.zg=null;
  {let e=$('zgr');if(!e){e=document.createElement('div');e.id='zgr';e.style.cssText='position:fixed;inset:0;pointer-events:none;mix-blend-mode:overlay;transition:none';cv.insertAdjacentElement('afterend',e)}const v=G.zg?'rgba('+G.zg[0].join(',')+','+(.42*G.zg[1]).toFixed(2)+')':'transparent';if(e._v!==v){e._v=v;e.style.background=v}}
@@ -1441,7 +1441,7 @@ function drawRig(rig,M,col){useP(PK);gl.uniformMatrix4fv(UK.uM,false,M);gl.unifo
  gl.bindBuffer(gl.ARRAY_BUFFER,rig.vb);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,rig.ib);gl.enableVertexAttribArray(3);gl.enableVertexAttribArray(4);
  gl.vertexAttribPointer(0,3,gl.FLOAT,false,64,0);gl.vertexAttribPointer(1,3,gl.FLOAT,false,64,12);gl.vertexAttribPointer(2,2,gl.FLOAT,false,64,24);gl.vertexAttribPointer(3,4,gl.FLOAT,false,64,32);gl.vertexAttribPointer(4,4,gl.FLOAT,false,64,48);
  gl.bindTexture(gl.TEXTURE_2D,rig.tex);gl.drawElements(gl.TRIANGLES,rig.n,rig.it,0);gl.disableVertexAttribArray(3);gl.disableVertexAttribArray(4);curMesh=null}
-const DEG=Math.PI/180,SKS=1.15;
+const DEG=Math.PI/180,SKS=1.32;
 function skPose(k,dt){
  const a=k.an||(k.an={c:.45,cv:0,ln:0,ph:k.id*1.7,air:0,fin:0,tk:0,lt:0}),gnd=k.h<=.01||!!k.grd;
  let tc=.34+clamp(k.v/45,0,1)*.28+(k.boosting?.2:0)+Math.abs(a.ln)*.25;if(gnd)tc+=Math.sin(a.ph*2.2)*.06*(1-clamp(k.v/50,0,1));if(!gnd)tc=k.vh>3?.98:k.vh>-3?.72:.26;if(k.grd)tc=.62;if(k.trick)tc=.92;if(a.lt>0)tc=Math.max(tc,.45+.75*a.lt);if(k.fin)tc=.05;if(k.bail>0)tc=.7;
