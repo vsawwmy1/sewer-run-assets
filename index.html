@@ -470,7 +470,7 @@ body.hasNav .scr:not(#menu){padding-bottom:calc(86px + env(safe-area-inset-botto
   <div class="row" style="margin:0 0 8px;gap:6px;align-items:center"><input id="lbN" maxlength="10" autocomplete="off" spellcheck="false" placeholder="YOUR NAME" style="width:150px"><button class="pill" id="lbS">SAVE NAME</button></div>
   <div id="lbL"></div><div class="tag" id="lbM"></div><div class="row"><button class="pill big" id="lbBack">BACK</button></div></div>
 <div class="scr" id="dly"><h2>DAILY REWARD</h2><div class="tag" id="dlyT"></div><div class="dgrid" id="dlyG"></div><div class="row"><button class="pill big" id="dlyC">CLAIM</button></div></div>
-<div class="scr" id="set"><h2>SETTINGS</h2><div class="sets"><div class="sg"><h4>GAMEPLAY</h4><button class="srow" id="tiltB">CONTROLS</button><button class="srow" id="vibB">VIBRATION</button><button class="srow" id="botB">BOTS</button></div><div class="sg"><h4>AUDIO</h4><button class="srow" id="sndB">SOUND</button><button class="srow" id="musB">MUSIC</button></div><div class="sg"><h4>GRAPHICS</h4><button class="srow" id="gfxB">GRAPHICS</button><button class="srow" id="skB">SKATERS</button></div><div class="sg"><h4>HELP &amp; INFO</h4><button class="srow" id="tutB">REPLAY TUTORIAL</button><button class="srow" id="privB">PRIVACY POLICY</button></div></div><div class="row"><button class="pill big" id="setBack">DONE</button></div></div>
+<div class="scr" id="set"><h2>SETTINGS</h2><div class="sets"><div class="sg"><h4>GAMEPLAY</h4><button class="srow" id="tiltB">CONTROLS</button><button class="srow" id="sensB">STEERING</button><button class="srow" id="vibB">VIBRATION</button><button class="srow" id="botB">BOTS</button></div><div class="sg"><h4>AUDIO</h4><button class="srow" id="sndB">SOUND</button><button class="srow" id="musB">MUSIC</button></div><div class="sg"><h4>GRAPHICS</h4><button class="srow" id="gfxB">GRAPHICS</button><button class="srow" id="skB">SKATERS</button></div><div class="sg"><h4>HELP &amp; INFO</h4><button class="srow" id="tutB">REPLAY TUTORIAL</button><button class="srow" id="privB">PRIVACY POLICY</button></div></div><div class="row"><button class="pill big" id="setBack">DONE</button></div></div>
 <div class="scr" id="net"><h2>ONLINE RACE</h2>
  <div id="netA"><div class="tag">Your name</div><input id="nmI" maxlength="10" autocomplete="off" spellcheck="false">
   <div class="row"><button class="pill big" id="qmB">QUICK MATCH</button></div><div class="tag" style="margin:8px 0 0">Race anyone online who is waiting &mdash; or play with friends:</div>
@@ -600,7 +600,8 @@ const LEVELS=[
   segs:[[0,140,0,9],[0,240,40,15],[1,200,-45,11],[0,220,-35,17],[1,180,50,12],[0,260,30,18],[1,200,-40,11],[0,200,35,16],[0,150,0,7],[0,90,0,1]]},
  {name:'VOLCANO RUN',sub:'Black rock and rivers of lava',seed:149,gap:[20,22],dbl:.4,scen:'desert',sky:1,thumb:'linear-gradient(180deg,#3a0a0a,#a8261a 50%,#ff7a1a 75%,#2a1a18)',
   skyT:[.18,.06,.06],skyH:[.85,.32,.12],fogIn:[.14,.05,.03],sun:[1,.6,.35],amb:[.5,.36,.32],pipe:[.3,.24,.24],water:[1,.38,.05],grass:[.22,.18,.18],
-  segs:[[0,120,0,11],[0,240,55,22],[1,200,-60,14],[2,200,45,12],[0,260,-40,25],[1,190,55,15],[0,220,-50,23],[2,180,40,12],[1,180,-45,14],[0,150,0,7],[0,90,0,1]]}
+  segs:[[0,120,0,11],[0,240,55,22],[1,200,-60,14],[2,200,45,12],[0,260,-40,25],[1,190,55,15],[0,220,-50,23],[2,180,40,12],[1,180,-45,14],[0,150,0,7],[0,90,0,1]]},
+ {name:'TOXIC TUNNELS',sub:'Flooded neon pipes, flat out',seed:163,gap:[18,20],dbl:.5,scen:'city',sky:2,thumb:'linear-gradient(180deg,#041a12,#0a9e5e 50%,#19ff9a 72%,#02120c)',skyT:[.03,.12,.09],skyH:[.06,.5,.34],fogIn:[.02,.1,.07],sun:[.5,1,.7],amb:[.28,.44,.38],pipe:[.12,.3,.24],water:[.1,1,.6],grass:[.1,.3,.2],segs:[[0,120,0,11],[0,240,55,22],[1,200,-60,14],[2,200,45,12],[0,260,-40,25],[1,190,55,15],[0,220,-50,23],[2,180,40,12],[1,180,-45,14],[0,150,0,7],[0,90,0,1]]}
 ];
 const DS=2,NQ=20,CH=32,DAILY_C=[20,25,30],DAILY_T=[3,4,5];
 const TK=[1/80,1/8,1/7],TL=[13,14,22.05],TW=[10.5,11.5,13];
@@ -740,7 +741,7 @@ function surf(F,x,h){const th=x*F.k,sn=Math.sin(th),cs=Math.cos(th),a=sn/F.k,b=(
  return{p:[F.p[0]+a*r[0]+b*u[0]+h*n[0],F.p[1]+a*r[1]+b*u[1]+h*n[1],F.p[2]+a*r[2]+b*u[2]+h*n[2]],n,sd}}
 
 /* ---------- Save ---------- */
-let SAVE={best:{},tilt:true,snd:true,name:'',ctl:'hold',vib:true,mus:true,hi:0,ms:null,tut:0,pid:'',dl:null,wk:null,omk:1,sk3:'auto',hb:3,gfx:'auto',lv:0,coins:0,sk:0,bd:0,own:[0],ownB:[0],daily:null,ql:0};
+let SAVE={best:{},tilt:true,snd:true,name:'',ctl:'hold',sens:1,vib:true,mus:true,hi:0,ms:null,tut:0,pid:'',dl:null,wk:null,omk:1,sk3:'auto',hb:3,gfx:'auto',lv:0,coins:0,sk:0,bd:0,own:[0],ownB:[0],daily:null,ql:0};
 try{const s=JSON.parse(localStorage.getItem('sewerrun1')||'null');if(s)SAVE=Object.assign(SAVE,s)}catch(e){}
 if(SAVE.skv!==16){SAVE.sk3='auto';SAVE.skv=16}
 if(!Array.isArray(SAVE.own))SAVE.own=[0];if(!Array.isArray(SAVE.ownB))SAVE.ownB=[0];if(!SAVE.up||typeof SAVE.up!="object")SAVE.up={spd:0,acc:0,hdl:0,bst:0};
@@ -815,7 +816,7 @@ function askTilt(){try{if(window.DeviceMotionEvent&&DeviceMotionEvent.requestPer
 const LX=3.2,LANEEND=0,LANEM=()=>SAVE.ctl==='lane'||(LANEEND&&G.mode==='endless');let lastTap=0;
 let holdS=0,holdT=0,lane=0;function steerIn(){const now=performance.now(),dt=Math.min(.05,(now-holdT)/1000);holdT=now;
  if(LANEM()){const P=G.sk[G.me],W=G.T.frame(P.s).W;if(inp.lP)lane=Math.max(-1,lane-1);if(inp.rP)lane=Math.min(1,lane+1);inp.lP=inp.rP=0;return clamp((lane*W*.62-P.x)*.55-P.xv*.13,-1,1)}
- let tg=0;for(const g of GP.values())if(!g.fired)tg+=g.x2<innerWidth/2?-1:1;tg=clamp(tg,-1,1);holdS+=(tg-holdS)*Math.min(1,dt*16);if(!GP.size&&Math.abs(holdS)<.05)holdS=0;return clamp(inp.r-inp.l+holdS,-1,1)}
+ let tg=0;for(const g of GP.values())if(!g.fired)tg+=g.x2<innerWidth/2?-1:1;tg=clamp(tg,-1,1);holdS+=(tg-holdS)*Math.min(1,dt*16*(SAVE.sens||1));if(!GP.size&&Math.abs(holdS)<.05)holdS=0;return clamp(inp.r-inp.l+holdS,-1,1)}
 
 /* ---------- Game ---------- */
 const NAMES=['YOU','RAZOR','MOSS','VOLT','KAI','ZED'];
@@ -1654,7 +1655,7 @@ function buildCards(){
  $('wal2').textContent='● '+(SAVE.coins|0);lvChip();
  {const wk=WEEK(),W=SAVE.wk&&SAVE.wk.w===wk?SAVE.wk:{best:0,got:[0,0,0]},left=Math.ceil(((wk+1)*7-3)-Date.now()/864e5);$('evB').innerHTML='<span>🏁 WEEKLY EVENT<br><small>'+(W.got[2]?'GOLD WON!':'Gold prize: CHAMPION board')+' · ends in '+left+'d</small></span><span>'+W.got.map((g,i)=>'<span style="opacity:'+(g?1:.25)+'">'+['🥉','🥈','🥇'][i]+'</span>').join('')+'</span>'}
  $('playB').textContent='RACE';$('tutM').innerHTML=SAVE.tut?'HOW TO PLAY':'TUTORIAL <small style="color:#ffd23a">+100 ●</small>';{const M=SAVE.ms,d=M.set.filter(m=>m[2]>=m[1]).length;$('misB').innerHTML='MISSIONS '+d+'/3 &nbsp;·&nbsp; MULTIPLIER <b style="color:#ffe14a">×'+MULT()+'</b>'+(M.just?' &nbsp;<b style="color:#7dffb0">NEW!</b>':'');$('endB').innerHTML='ENDLESS'+(SAVE.hi?'<br><small style="font-size:11px;opacity:.75">BEST '+(SAVE.hi|0).toLocaleString()+'</small>':'')}
- menuUI();$('botB').innerHTML='BOTS <b>'+({normal:'NORMAL',hard:'HARD',pro:'PRO'}[SAVE.bot]||'HARD')+'</b>';$('tiltB').innerHTML='CONTROLS <b>'+(SAVE.ctl==='lane'?'SWIPE LANES':'HOLD TO STEER')+'</b>';$('vibB').innerHTML='VIBRATION <b>'+(SAVE.vib?'ON':'OFF')+'</b>';
+ menuUI();$('botB').innerHTML='BOTS <b>'+({normal:'NORMAL',hard:'HARD',pro:'PRO'}[SAVE.bot]||'HARD')+'</b>';$('tiltB').innerHTML='CONTROLS <b>'+(SAVE.ctl==='lane'?'SWIPE LANES':'HOLD TO STEER')+'</b>';var _SN={'0.7':'SOFT','1':'NORMAL','1.3':'SHARP','1.6':'MAX'};$('sensB').innerHTML='STEERING <b>'+(_SN[SAVE.sens]||'NORMAL')+'</b>';$('vibB').innerHTML='VIBRATION <b>'+(SAVE.vib?'ON':'OFF')+'</b>';
  $('sndB').innerHTML='SOUND <b>'+(SAVE.snd?'ON':'OFF')+'</b>';$('musB').innerHTML='MUSIC <b>'+(SAVE.mus?'ON':'OFF')+'</b>';$('skB').innerHTML='SKATERS <b>'+({auto:'SMOOTH 3D',full:'FULL 3D',classic:'CLASSIC (FASTEST)'})[SAVE.sk3||'auto']+'</b>';$('gfxB').innerHTML='GRAPHICS <b>'+({auto:'AUTO',high:'HIGH',low:'BATTERY SAVER'})[SAVE.gfx||'auto']+'</b>';
  {const D=dailyOf(),dn=SAVE.daily&&SAVE.daily.d===D.d&&SAVE.daily.done;$('daily').textContent='DAILY: '+D.txt+(dn?'  ✓ DONE':'  ·  +100 ●')}
 }
@@ -1688,7 +1689,7 @@ function checkDaily(){const d=dayNo(),D=SAVE.dl||{d:-9,st:0};if(D.d===d||G.state
  $('menu').classList.remove('show');$('dly').classList.add('show')}
 setInterval(checkDaily,3000);
 addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('button');if(t){audioInit();sfx('ui')}},true);
-$('tiltB').onclick=()=>{SAVE.ctl=SAVE.ctl==='lane'?'hold':'lane';save();buildCards()};
+$('tiltB').onclick=()=>{SAVE.ctl=SAVE.ctl==='lane'?'hold':'lane';save();buildCards()};$('sensB').onclick=()=>{var L=[0.7,1,1.3,1.6],i=L.indexOf(SAVE.sens);if(i<0)i=1;SAVE.sens=L[(i+1)%L.length];save();buildCards()};
 $('vibB').onclick=()=>{SAVE.vib=!SAVE.vib;save();vib(40);buildCards()};
 function buildShop(){$('wal').textContent='● '+(SAVE.coins|0);try{buildTune()}catch(e){}
  const mk=(el,list,own,key)=>{el.innerHTML='';list.forEach((it,i)=>{const has=own.includes(i),sel=(SAVE[key]|0)===i,c=document.createElement('button');c.className='card sm'+(sel?' sel':has?'':' lock');
@@ -1753,5 +1754,5 @@ try{glInit();G.lvi=clamp(SAVE.lv|0,0,LEVELS.length-1);G.T=new Track(LEVELS[G.lvi
  if(!SAVE.tut&&!Object.keys(SAVE.best||{}).length){an('first_open');setTimeout(function(){try{if(!SAVE.tut&&!Object.keys(SAVE.best||{}).length&&G.state==='menu')startTutorial()}catch(e){}},350);}{const m=$('mLogo');m.onerror=()=>$('menu').classList.add('nol');m.src=ASSETS+'logo.webp'}}
 catch(e){document.body.insertAdjacentHTML('beforeend','<div style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#06100d;font-family:system-ui;padding:20px;text-align:center">This device could not start WebGL, which Skate Rivals needs.<br>'+String(e.message||e).slice(0,200)+'</div>')}
 </script>
-<style>/*RESPFIX*/@media (orientation:portrait){#menu.show>*{min-width:0}}@media (orientation:portrait) and (max-height:760px){#menu.show{grid-template-columns:minmax(0,clamp(68px,22vw,112px)) minmax(0,1fr) minmax(0,clamp(68px,22vw,112px))!important}#menu.show>*{min-width:0!important}}</style></body>
+<style>/*RESPFIX*/#sensB:before{content:"\01F3AF"}@media (orientation:portrait){#menu.show>*{min-width:0}}@media (orientation:portrait) and (max-height:760px){#menu.show{grid-template-columns:minmax(0,clamp(68px,22vw,112px)) minmax(0,1fr) minmax(0,clamp(68px,22vw,112px))!important}#menu.show>*{min-width:0!important}}</style></body>
 </html>
