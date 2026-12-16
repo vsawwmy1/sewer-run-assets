@@ -1398,8 +1398,7 @@ function sr12RaceRamp(k,T,ps,gnd,was,me){
  const z0=-2.6,z1=2.2,H=1.35;let on=null;
  for(let j=Math.max(0,k.oi|0);j<T.O.length&&T.O[j].s<k.s+3;j++){const o=T.O[j];if(o.t==='ramp'&&k.s>=o.s+z0&&k.s<=o.s+z1&&Math.abs(k.x-o.x)<o.w-.09){on=o;break}}
  if(on){const height=(k.s-on.s-z0)/(z1-z0)*H;
-  if(gnd){if(was===on||height<=k.h+.38||ps<=on.s+z0+.5){k.ramp=on;k.rampSlope=H/(z1-z0);k.h=height;k.vh=0;k.air=0;}
-  else{k.v*=.88;k.ramp=null;k.rampSlope=0;}}
+  if(gnd){if(!(was===on||height<=k.h+.38||ps<=on.s+z0+.5))k.v*=.88;k.ramp=on;k.rampSlope=H/(z1-z0);k.h=height;k.vh=0;k.air=0;}
   else if(k.vh<0&&k.h>=height-.12&&k.h+k.vh/60-12/3600<=height+.04){if(k.trick&&k.trickT<.9){bail(k);return}if(k.trick)sr12QueueTrick(k,me);k.ramp=on;k.rampSlope=H/(z1-z0);k.landSpring=.32;k.h=height;k.vh=0;bankStyle(k,me);k.air=0;}
  }else if(was){const lip=k.s>=was.s+z1;k.ramp=null;k.rampSlope=0;k.h=Math.max(.01,k.h);k.vh=lip?clamp(k.v*H/(z1-z0)+2.2,3.6,14.5):0;k.air=0;if(me&&lip){sfx('ramp');vib(20);msg('BIG AIR • LAND CLEAN','#e6f5bb');G.camP=Math.max(G.camP||0,.13)}}
 }
