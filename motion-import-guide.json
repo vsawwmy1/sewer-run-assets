@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "description": "Example normalized character-axis quaternion clip, original authored sample, not motion capture. Replace q with retargeted samples from your own licensed motion data. Supported clips: ride, push, air, land, manual, grind. Each quaternion [x,y,z,w] is relative to character rest pose. n frames per channel, fps 10-120. Bone names match game rig. Translation/root motion intentionally ignored so physics and foot contact remain authoritative.",
+  "clips": {
+    "ride": {
+      "n": 4, "fps": 15,
+      "q": {
+        "Head": [0,0,0,1, 0,0.08,0,0.99679486, 0,-0.08,0,0.99679486, 0,0,0,1]
+      }
+    }
+  }
+}

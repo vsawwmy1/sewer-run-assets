@@ -1,0 +1,15 @@
+{
+  "name": "skate-rivals-15",
+  "version": "15.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/targeted.cjs",
+    "test:city": "node tests/city.cjs",
+    "test:full": "node tests/regression.cjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
